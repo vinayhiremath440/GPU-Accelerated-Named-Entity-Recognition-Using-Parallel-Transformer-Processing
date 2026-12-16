@@ -1,0 +1,42 @@
+{
+  "BiLSTM_CPU": {
+    "elapsed_sec": 4.5157,
+    "tokens_per_sec": 14971.7,
+    "sentences_per_sec": 442.9,
+    "avg_latency_ms_per_batch": 141.12,
+    "padding_efficiency_pct": 53.5,
+    "peak_gpu_mem_mb": 0.0
+  },
+  "Transformer_CPU": {
+    "elapsed_sec": 25.5918,
+    "tokens_per_sec": 2641.8,
+    "sentences_per_sec": 78.2,
+    "avg_latency_ms_per_batch": 799.74,
+    "padding_efficiency_pct": 53.5,
+    "peak_gpu_mem_mb": 0.0
+  },
+  "BiLSTM_GPU_FP32": {
+    "elapsed_sec": 0.6217,
+    "tokens_per_sec": 108754.0,
+    "sentences_per_sec": 3217.2,
+    "avg_latency_ms_per_batch": 19.43,
+    "padding_efficiency_pct": 53.5,
+    "peak_gpu_mem_mb": 160.7
+  },
+  "Transformer_GPU_FP32_StdBatch": {
+    "elapsed_sec": 1.3562,
+    "tokens_per_sec": 49852.2,
+    "sentences_per_sec": 1474.7,
+    "avg_latency_ms_per_batch": 42.38,
+    "padding_efficiency_pct": 53.5,
+    "peak_gpu_mem_mb": 103.73
+  },
+  "Transformer_GPU_FP16_SmartBatch": {
+    "elapsed_sec": 1.6718,
+    "tokens_per_sec": 40439.3,
+    "sentences_per_sec": 1196.3,
+    "avg_latency_ms_per_batch": 52.25,
+    "padding_efficiency_pct": 97.6,
+    "peak_gpu_mem_mb": 91.49
+  }
+}
