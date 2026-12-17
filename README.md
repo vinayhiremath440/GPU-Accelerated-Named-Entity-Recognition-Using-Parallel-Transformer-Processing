@@ -15,3 +15,6 @@ A PyTorch + CUDA implementation and benchmarking suite for **GPU-Accelerated Nam
 pip install -r requirements.txt
 python main.py
 ```
+
+## Sample Output
+![Terminal Output](screenshots/terminal_output.png)
