@@ -118,7 +118,7 @@ def build_presentation(output_path="GPU_Accelerated_NER_Presentation.pptx"):
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
     blank = prs.slide_layouts[6]
-    TOTAL = 17
+    TOTAL = 18
 
     # ---------------------------------------------------------
     # Slide 1: Title Slide (KLE Tech Style)
@@ -582,10 +582,27 @@ def build_presentation(output_path="GPU_Accelerated_NER_Presentation.pptx"):
     ], font_size=14.5)
 
     # ---------------------------------------------------------
-    # Slide 14: Conclusion
+    # Slide 14: Implementation Output Screenshots
+    # ---------------------------------------------------------
+    s14_img = prs.slides.add_slide(blank)
+    add_content_chrome(s14_img, 14, TOTAL, "Implementation Output: Terminal & Web Interface")
+    s14_img.shapes.add_picture("screenshots/terminal_output.png", Inches(0.45), Inches(1.85), width=Inches(6.2))
+
+    wbox = s14_img.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(6.9), Inches(1.85), Inches(5.95), Inches(3.6))
+    wbox.fill.solid()
+    wbox.fill.fore_color.rgb = BOX_FILL
+    wbox.line.color.rgb = BOX_BORDER
+    pw = wbox.text_frame.paragraphs[0]
+    pw.text = "Web Interface (http://127.0.0.1:8000)\n\nRun 'python app.py' and paste your\nbrowser screenshot here"
+    pw.font.size = Pt(14)
+    pw.font.color.rgb = NAVY_HEAD
+    pw.alignment = PP_ALIGN.CENTER
+
+    # ---------------------------------------------------------
+    # Slide 15: Conclusion
     # ---------------------------------------------------------
     s14 = prs.slides.add_slide(blank)
-    add_content_chrome(s14, 14, TOTAL, "Conclusion")
+    add_content_chrome(s14, 15, TOTAL, "Conclusion")
     add_bullets(s14, 0.7, 1.9, 11.9, 4.6, [
         "Successfully implemented and evaluated a GPU-Accelerated Parallel Transformer NER system on an NVIDIA RTX 3050 Laptop GPU.",
         "Integrated key ideas from TENER (relative distance bias), PIQN (single-pass parallel tagging), and PaDeLLM-NER (non-autoregressive parallel decoding).",
@@ -597,7 +614,7 @@ def build_presentation(output_path="GPU_Accelerated_NER_Presentation.pptx"):
     # Slide 15: Future Work
     # ---------------------------------------------------------
     s15 = prs.slides.add_slide(blank)
-    add_content_chrome(s15, 15, TOTAL, "Future Work")
+    add_content_chrome(s15, 16, TOTAL, "Future Work")
     add_bullets(s15, 0.7, 1.9, 11.9, 4.6, [
         "Evaluate the pipeline on large real-world NER benchmarks such as CoNLL-2003 and OntoNotes 5.0.",
         "Export the trained model to ONNX Runtime or NVIDIA TensorRT for even lower production latency.",
@@ -609,7 +626,7 @@ def build_presentation(output_path="GPU_Accelerated_NER_Presentation.pptx"):
     # Slide 16: References
     # ---------------------------------------------------------
     s16 = prs.slides.add_slide(blank)
-    add_content_chrome(s16, 16, TOTAL, "References")
+    add_content_chrome(s16, 17, TOTAL, "References")
     refs = [
         "[1] H. Yan, B. Deng, X. Li, and X. Qiu, \"TENER: Adapting Transformer Encoder for Named Entity Recognition,\" arXiv:1911.04474, 2019.",
         "[2] Y. Shen, X. Wang, Z. Tan, et al., \"Parallel Instance Query Network for Named Entity Recognition (PIQN),\" arXiv:2203.10545, 2022.",
@@ -630,7 +647,7 @@ def build_presentation(output_path="GPU_Accelerated_NER_Presentation.pptx"):
     # Slide 17: Thank You
     # ---------------------------------------------------------
     s17 = prs.slides.add_slide(blank)
-    add_content_chrome(s17, 17, TOTAL, "")
+    add_content_chrome(s17, 18, TOTAL, "")
     tb_ty = s17.shapes.add_textbox(Inches(2.0), Inches(3.2), Inches(9.333), Inches(1.2))
     pty = tb_ty.text_frame.paragraphs[0]
     pty.text = "Thank You"
