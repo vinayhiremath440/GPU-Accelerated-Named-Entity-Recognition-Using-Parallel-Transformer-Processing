@@ -588,15 +588,7 @@ def build_presentation(output_path="GPU_Accelerated_NER_Presentation.pptx"):
     add_content_chrome(s14_img, 14, TOTAL, "Implementation Output: Terminal & Web Interface")
     s14_img.shapes.add_picture("screenshots/terminal_output.png", Inches(0.45), Inches(1.85), width=Inches(6.2))
 
-    wbox = s14_img.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(6.9), Inches(1.85), Inches(5.95), Inches(3.6))
-    wbox.fill.solid()
-    wbox.fill.fore_color.rgb = BOX_FILL
-    wbox.line.color.rgb = BOX_BORDER
-    pw = wbox.text_frame.paragraphs[0]
-    pw.text = "Web Interface (http://127.0.0.1:8000)\n\nRun 'python app.py' and paste your\nbrowser screenshot here"
-    pw.font.size = Pt(14)
-    pw.font.color.rgb = NAVY_HEAD
-    pw.alignment = PP_ALIGN.CENTER
+    s14_img.shapes.add_picture("screenshots/web_interface.png", Inches(6.85), Inches(1.85), width=Inches(6.05))
 
     # ---------------------------------------------------------
     # Slide 15: Conclusion
