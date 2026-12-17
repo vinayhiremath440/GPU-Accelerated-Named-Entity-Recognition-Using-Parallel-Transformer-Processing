@@ -118,7 +118,7 @@ def build_presentation(output_path="GPU_Accelerated_NER_Presentation.pptx"):
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
     blank = prs.slide_layouts[6]
-    TOTAL = 18
+    TOTAL = 19
 
     # ---------------------------------------------------------
     # Slide 1: Title Slide (KLE Tech Style)
@@ -582,19 +582,24 @@ def build_presentation(output_path="GPU_Accelerated_NER_Presentation.pptx"):
     ], font_size=14.5)
 
     # ---------------------------------------------------------
-    # Slide 14: Implementation Output Screenshots
+    # Slide 14: Terminal Output Screenshot
     # ---------------------------------------------------------
-    s14_img = prs.slides.add_slide(blank)
-    add_content_chrome(s14_img, 14, TOTAL, "Implementation Output: Terminal & Web Interface")
-    s14_img.shapes.add_picture("screenshots/terminal_output.png", Inches(0.45), Inches(1.85), width=Inches(6.2))
-
-    s14_img.shapes.add_picture("screenshots/web_interface.png", Inches(6.85), Inches(1.85), width=Inches(6.05))
+    s14_term = prs.slides.add_slide(blank)
+    add_content_chrome(s14_term, 14, TOTAL, "Implementation Output: Terminal Execution")
+    s14_term.shapes.add_picture("screenshots/terminal_output.png", Inches(1.15), Inches(1.75), width=Inches(11.0))
 
     # ---------------------------------------------------------
-    # Slide 15: Conclusion
+    # Slide 15: Web Interface Screenshot
+    # ---------------------------------------------------------
+    s15_web = prs.slides.add_slide(blank)
+    add_content_chrome(s15_web, 15, TOTAL, "Implementation Output: Web Interface")
+    s15_web.shapes.add_picture("screenshots/web_interface.png", Inches(1.4), Inches(1.75), width=Inches(10.5))
+
+    # ---------------------------------------------------------
+    # Slide 16: Conclusion
     # ---------------------------------------------------------
     s14 = prs.slides.add_slide(blank)
-    add_content_chrome(s14, 15, TOTAL, "Conclusion")
+    add_content_chrome(s14, 16, TOTAL, "Conclusion")
     add_bullets(s14, 0.7, 1.9, 11.9, 4.6, [
         "Successfully implemented and evaluated a GPU-Accelerated Parallel Transformer NER system on an NVIDIA RTX 3050 Laptop GPU.",
         "Integrated key ideas from TENER (relative distance bias), PIQN (single-pass parallel tagging), and PaDeLLM-NER (non-autoregressive parallel decoding).",
@@ -606,7 +611,7 @@ def build_presentation(output_path="GPU_Accelerated_NER_Presentation.pptx"):
     # Slide 15: Future Work
     # ---------------------------------------------------------
     s15 = prs.slides.add_slide(blank)
-    add_content_chrome(s15, 16, TOTAL, "Future Work")
+    add_content_chrome(s15, 17, TOTAL, "Future Work")
     add_bullets(s15, 0.7, 1.9, 11.9, 4.6, [
         "Evaluate the pipeline on large real-world NER benchmarks such as CoNLL-2003 and OntoNotes 5.0.",
         "Export the trained model to ONNX Runtime or NVIDIA TensorRT for even lower production latency.",
@@ -618,7 +623,7 @@ def build_presentation(output_path="GPU_Accelerated_NER_Presentation.pptx"):
     # Slide 16: References
     # ---------------------------------------------------------
     s16 = prs.slides.add_slide(blank)
-    add_content_chrome(s16, 17, TOTAL, "References")
+    add_content_chrome(s16, 18, TOTAL, "References")
     refs = [
         "[1] H. Yan, B. Deng, X. Li, and X. Qiu, \"TENER: Adapting Transformer Encoder for Named Entity Recognition,\" arXiv:1911.04474, 2019.",
         "[2] Y. Shen, X. Wang, Z. Tan, et al., \"Parallel Instance Query Network for Named Entity Recognition (PIQN),\" arXiv:2203.10545, 2022.",
@@ -639,7 +644,7 @@ def build_presentation(output_path="GPU_Accelerated_NER_Presentation.pptx"):
     # Slide 17: Thank You
     # ---------------------------------------------------------
     s17 = prs.slides.add_slide(blank)
-    add_content_chrome(s17, 18, TOTAL, "")
+    add_content_chrome(s17, 19, TOTAL, "")
     tb_ty = s17.shapes.add_textbox(Inches(2.0), Inches(3.2), Inches(9.333), Inches(1.2))
     pty = tb_ty.text_frame.paragraphs[0]
     pty.text = "Thank You"
